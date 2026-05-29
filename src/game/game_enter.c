@@ -80,21 +80,26 @@ static void set_up_floor_ceil_shader(engine_t *engine, game_data_t *data,
         FLASHLIGHT_MIN_LIGHT);
 }
 
-static void set_up_floor_ceil(engine_t *engine, game_data_t *data)
+static int set_up_floor_ceil(engine_t *engine, game_data_t *data)
 {
     data->floor_ceil_shader =
         sfShader_createFromFile(nullptr, nullptr, FLOOR_CEIL_SHADER_PATH);
+    if (!data->floor_ceil_shader)
+        return ERROR;
     data->floor_ceil = sfRectangleShape_create();
     sfRectangleShape_setSize(data->floor_ceil,
         (sfVector2f) {(float) engine->window_size.x,
             (float) engine->window_size.y});
     set_up_floor_ceil_shader(engine, data, data->floor_ceil_shader);
+    return SUCCESS;
 }
 
-static void init_vignette_shader(engine_t *engine, game_data_t *data)
+static int init_vignette_shader(engine_t *engine, game_data_t *data)
 {
     data->vignette_shader =
         sfShader_createFromFile(nullptr, nullptr, VIGNETTE_SHADER_PATH);
+    if (!data->vignette_shader)
+        return ERROR;
     sfShader_setFloatUniform(data->vignette_shader, "u_inner_radius",
         VIGNETTE_INNER_RADIUS);
     sfShader_setFloatUniform(data->vignette_shader, "u_outer_radius",
@@ -103,6 +108,7 @@ static void init_vignette_shader(engine_t *engine, game_data_t *data)
     sfShader_setVec2Uniform(data->vignette_shader, "u_resolution",
         (sfGlslVec2) {(float) engine->window_size.x,
             (float) engine->window_size.y});
+    return SUCCESS;
 }
 
 static void init_player(engine_t *engine, game_data_t *data)
@@ -124,7 +130,7 @@ static void init_player(engine_t *engine, game_data_t *data)
     sfSound_setLoop(data->player.steps, true);
 }
 
-static void init_rendering(engine_t *engine, game_data_t *data)
+static int init_rendering(engine_t *engine, game_data_t *data)
 {
     data->rays = sfVertexArray_create();
     sfVertexArray_resize(data->rays, (size_t) engine->window_size.x * 2);
@@ -136,8 +142,10 @@ static void init_rendering(engine_t *engine, game_data_t *data)
     data->depth_buffer =
         calloc((size_t) engine->window_size.x + 1, sizeof(float));
     init_enemy_assets(engine, data);
-    set_up_floor_ceil(engine, data);
-    init_vignette_shader(engine, data);
+    if (set_up_floor_ceil(engine, data) != SUCCESS
+        || init_vignette_shader(engine, data) != SUCCESS)
+        return ERROR;
+    return SUCCESS;
 }
 
 static void add_special_char(game_data_t *data, char tile, int x, int y)
@@ -202,7 +210,8 @@ void game_enter(engine_t *engine)
     srand(time(nullptr));
     parse_map(data);
     init_player(engine, data);
-    init_rendering(engine, data);
+    if (init_rendering(engine, data) == ERROR)
+        return;
     setup_mouse_and_pause(engine, data);
     if (init_hud(engine, data) == ERROR)
         return;
