@@ -79,9 +79,21 @@ static void drop_medikit(game_data_t *d, enemy_t *enemy, int chance,
     }
 }
 
-void damage_enemy(game_data_t *d, enemy_t *enemy, int damage,
+static void increase_score(engine_t *engine, game_data_t *d, enemy_t *enemy)
+{
+    int diff_mult = 1;
+
+    if (engine->difficulty == GAME_DIFFICULTY_HARD)
+        diff_mult *= 3;
+    if (engine->difficulty == GAME_DIFFICULTY_MEDIUM)
+        diff_mult *= 2;
+    d->score += (enemy->value * diff_mult);
+}
+
+void damage_enemy(engine_t *engine, enemy_t *enemy, int damage,
     game_difficulty_t difficulty)
 {
+    game_data_t *d = engine->scene->data;
     int chance = MEDIKIT_DROP_NORMAL;
 
     enemy->hp -= damage;
@@ -91,7 +103,7 @@ void damage_enemy(game_data_t *d, enemy_t *enemy, int damage,
         return;
     enemy->hp = 0;
     enemy->alive = false;
-    d->score += enemy->value;
+    increase_score(engine, d, enemy);
     drop_key(d, enemy);
     if (enemy->type == ENEMY_BOSS)
         d->game_won = true;

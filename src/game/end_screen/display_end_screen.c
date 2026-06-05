@@ -38,6 +38,7 @@ void end_draw(engine_t *engine)
     display_end_type(engine, engine->scene->data);
     display_end_time(engine, engine->scene->data);
     display_end_diff(engine, engine->scene->data);
+    display_end_score(engine, engine->scene->data);
 }
 
 void display_ending_screen(engine_t *engine)
