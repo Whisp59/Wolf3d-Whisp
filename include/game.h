@@ -297,5 +297,9 @@ void draw_timer(engine_t *engine, hud_t *hud);
 void draw_hp_bar(engine_t *engine, game_data_t *d);
 
 void display_ending_screen(engine_t *engine);
+void display_end_type(engine_t *engine, game_data_t *d);
+void display_end_diff(engine_t *engine, game_data_t *d);
+void display_end_time(engine_t *engine, game_data_t *d);
+void center_text(sfText *text, engine_t *engine, float offset);
 
 #endif /* !GAME_H */
