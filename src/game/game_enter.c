@@ -217,5 +217,6 @@ void game_enter(engine_t *engine)
         return;
     if (init_weapons(engine, data, weapon) == ERROR)
         return;
+    data->score = 0;
     settings_set_sounds_enabled(engine, engine->sounds_enabled);
 }

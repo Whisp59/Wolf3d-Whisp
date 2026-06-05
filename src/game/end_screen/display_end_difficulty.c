@@ -36,7 +36,7 @@ void display_end_diff(engine_t *engine, game_data_t *d)
     sfText_setFont(diff, d->hud->hud_font);
     sfText_setCharacterSize(diff, engine->window_size.y / 20);
     sfText_setFillColor(diff, color);
-    center_text(diff, engine, 150.f);
+    center_text(diff, engine, 100.f);
     sfRenderWindow_drawText(engine->window, diff, NULL);
     sfText_destroy(diff);
 }

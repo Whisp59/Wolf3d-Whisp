@@ -158,6 +158,7 @@ typedef struct {
     float shoot_delay;
     bool alive;
     bool drops_key;
+    int value;
 } enemy_t;
 
 typedef struct {
@@ -231,6 +232,7 @@ typedef struct game_s {
     bool is_paused;
     pause_menu_t pause;
     bool is_end;
+    int score;
 } game_data_t;
 
 typedef struct ray_s {
@@ -278,7 +280,7 @@ bool get_world_object_coords(engine_t *engine, game_data_t *d,
 bool can_see_other_point(game_data_t *d, const sfVector2f *a,
     const sfVector2f *b);
 void damage_player(game_data_t *d, int damage);
-void damage_enemy(game_data_t *d, enemy_t *enemy, int damage,
+void damage_enemy(engine_t *engine, enemy_t *enemy, int damage,
     game_difficulty_t difficulty);
 void update_enemies(engine_t *engine, game_data_t *d);
 void update_medikits(game_data_t *d);
@@ -301,5 +303,6 @@ void display_end_type(engine_t *engine, game_data_t *d);
 void display_end_diff(engine_t *engine, game_data_t *d);
 void display_end_time(engine_t *engine, game_data_t *d);
 void center_text(sfText *text, engine_t *engine, float offset);
+void display_end_score(engine_t *engine, game_data_t *d);
 
 #endif /* !GAME_H */

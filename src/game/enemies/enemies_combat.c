@@ -76,5 +76,5 @@ void hit_aimed_enemy(engine_t *engine, game_data_t *d)
     damage = get_weapon_damage(d->weapons[d->active_weapon].type);
     if (is_critical)
         damage = (int) ((float) damage * 1.5F);
-    damage_enemy(d, target, damage, engine->difficulty);
+    damage_enemy(engine, target, damage, engine->difficulty);
 }

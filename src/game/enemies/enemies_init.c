@@ -42,6 +42,15 @@ static float get_enemy_delay(enemy_type_t type)
     return ENEMY_NORMAL_SHOOT_DELAY;
 }
 
+static int get_enemy_value(enemy_type_t type)
+{
+    if (type == ENEMY_BOSS)
+        return ENEMY_BOSS_VALUE;
+    if (type == ENEMY_ELITE)
+        return ENEMY_ELITE_VALUE;
+    return ENEMY_NORMAL_VALUE;
+}
+
 void init_enemy_assets(engine_t *engine, game_data_t *d)
 {
     d->enemy_textures[ENEMY_NORMAL] =
@@ -77,5 +86,6 @@ void add_enemy(game_data_t *d, enemy_type_t type, sfVector2i *pos,
     enemy->shoot_cooldown = 0;
     enemy->alive = true;
     enemy->drops_key = drops_key;
+    enemy->value = get_enemy_value(type);
     d->enemy_count++;
 }
