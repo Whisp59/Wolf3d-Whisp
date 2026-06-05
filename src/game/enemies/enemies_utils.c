@@ -91,6 +91,7 @@ void damage_enemy(game_data_t *d, enemy_t *enemy, int damage,
         return;
     enemy->hp = 0;
     enemy->alive = false;
+    d->score += enemy->value;
     drop_key(d, enemy);
     if (enemy->type == ENEMY_BOSS)
         d->game_won = true;

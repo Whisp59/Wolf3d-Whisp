@@ -158,6 +158,7 @@ typedef struct {
     float shoot_delay;
     bool alive;
     bool drops_key;
+    int value;
 } enemy_t;
 
 typedef struct {
@@ -231,6 +232,7 @@ typedef struct game_s {
     bool is_paused;
     pause_menu_t pause;
     bool is_end;
+    int score;
 } game_data_t;
 
 typedef struct ray_s {
